@@ -2130,6 +2130,7 @@ canvas{ width:100%; height:100%; display:block; touch-action: none; }
   <div id="hwBar"><span><b>Editing layout</b> — drag a widget to move it, drag its corner to resize.</span><button type="button" id="hwReset">Reset</button><button type="button" id="hwCancel">Cancel</button><button type="button" id="hwDone" class="primary">Done</button></div>
   <div id="dispPanel" class="frame">
     <h3>Display</h3>
+    <span class="dNote" id="dBuild">Build 2026-12-30 · e54ed03</span>
     <div class="dRow"><span>Render quality</span>
       <div class="dSeg" id="dRQ"><button type="button" data-v="sharp">Sharp</button><button type="button" data-v="auto">Auto</button><button type="button" data-v="std">Standard</button><button type="button" data-v="perf">Performance</button></div>
       <span class="dNote" id="dRQnote"></span></div>
@@ -39169,9 +39170,9 @@ thrall(){return gs(14)+
   }
 
   // phoneLayoutV1: a landscape phone gets its own layout (see the phoneLayoutV1 style block)
-  function phTouchScreen(){ try{ return !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches); }catch(_){ return false; } } /* foldableV1 */
+  function phTouchScreen(){ try{ const mm = q=>!!(window.matchMedia && window.matchMedia(q).matches); return mm("(pointer: coarse)") || mm("(any-pointer: coarse)") || (navigator.maxTouchPoints|0) > 0; }catch(_){ return false; } } /* foldableV1 (v2 Dec 30: any touch report counts) */
   function phoneLayoutSync(){
-    const w = window.innerWidth, h = window.innerHeight, tch = phTouchScreen(), on = w > h && w <= 1100 && (h <= 500 || (tch && h <= 700)); /* foldableV1: up to 700 px tall on touch screens (iPhone Duo inner screen) */
+    const w = window.innerWidth, h = window.innerHeight, tch = phTouchScreen(), on = w > h && w <= (tch ? 1200 : 1100) && (h <= 500 || (tch && h <= 800)); /* foldableV1: up to 800 px tall on touch screens (iPhone Duo inner screen; iPad mini 744) */
     const root = document.documentElement; if(root.classList.contains("phoneL") !== on){ root.classList.toggle("phoneL", on); if(!on){ root.classList.remove("phoneMenu"); if(window.__phMenu) window.__phMenu.set(false); } }
     root.classList.toggle("phonePortrait", h > w && (w <= 500 || (tch && w <= 700))); // phoneLayoutV2: offer the turn-sideways screen; foldableV1: up to 700 px wide on touch screens
     { const rb = document.getElementById("resetSaveBtn"), rc = document.getElementById("resetConfirmRow"), col = document.querySelector("#startOverlay .startParty"), grid = document.querySelector("#startOverlay .startGrid"); // phoneMenusV1
@@ -40219,7 +40220,7 @@ thrall(){return gs(14)+
 </script>
 
 
-<script>/* phone app: offline cache (build 19734d4d3e) */
+<script>/* phone app: offline cache (build d0f7da6197) */
 if("serviceWorker" in navigator) window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
 </script>
 </body>
