@@ -39169,10 +39169,11 @@ thrall(){return gs(14)+
   }
 
   // phoneLayoutV1: a landscape phone gets its own layout (see the phoneLayoutV1 style block)
+  function phTouchScreen(){ try{ return !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches); }catch(_){ return false; } } /* foldableV1 */
   function phoneLayoutSync(){
-    const w = window.innerWidth, h = window.innerHeight, on = w > h && h <= 500 && w <= 1100;
+    const w = window.innerWidth, h = window.innerHeight, tch = phTouchScreen(), on = w > h && w <= 1100 && (h <= 500 || (tch && h <= 700)); /* foldableV1: up to 700 px tall on touch screens (iPhone Duo inner screen) */
     const root = document.documentElement; if(root.classList.contains("phoneL") !== on){ root.classList.toggle("phoneL", on); if(!on){ root.classList.remove("phoneMenu"); if(window.__phMenu) window.__phMenu.set(false); } }
-    root.classList.toggle("phonePortrait", h > w && w <= 500); // phoneLayoutV2: offer the turn-sideways screen
+    root.classList.toggle("phonePortrait", h > w && (w <= 500 || (tch && w <= 700))); // phoneLayoutV2: offer the turn-sideways screen; foldableV1: up to 700 px wide on touch screens
     { const rb = document.getElementById("resetSaveBtn"), rc = document.getElementById("resetConfirmRow"), col = document.querySelector("#startOverlay .startParty"), grid = document.querySelector("#startOverlay .startGrid"); // phoneMenusV1
       if(rb && rc && col && grid){ const inCol = rb.parentElement===col; if(on && !inCol){ col.appendChild(rb); col.appendChild(rc); } else if(!on && inCol){ grid.after(rb); rb.after(rc); } } }
     return on;
@@ -40218,7 +40219,7 @@ thrall(){return gs(14)+
 </script>
 
 
-<script>/* phone app: offline cache (build d0beac641b) */
+<script>/* phone app: offline cache (build 19734d4d3e) */
 if("serviceWorker" in navigator) window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
 </script>
 </body>
