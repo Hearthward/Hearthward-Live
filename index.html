@@ -1802,6 +1802,39 @@ canvas{ width:100%; height:100%; display:block; touch-action: none; }
   html.phoneL .hud-dock{ width:var(--phCol); bottom:var(--phBot); }
   html.phoneL .actionbar{ padding:5px; gap:5px; }
   html.phoneL .managauge{ position:relative; }
+  /* duoRoomyV1: roomy phone layout (html.phoneL.phoneXL) */
+  #phStrip{ display:none; }
+  html.phoneL.phoneXL{ --phCol:236px; --phDock:204px; }
+  html.phoneL.phoneXL #phStrip{ display:flex; flex-direction:column; gap:2px; padding:5px 8px; flex:0 0 auto; }
+  html.phoneL.phoneXL #phStrip .psTop{ display:flex; justify-content:space-between; gap:6px; font:700 .74rem 'Space Mono',monospace; color:var(--text); }
+  html.phoneL.phoneXL #phStrip .timer.depleted{ color:var(--blood); } html.phoneL.phoneXL #phStrip .completion.complete{ color:var(--moss); }
+  html.phoneL.phoneXL #phStrip .psMods{ font-size:.6rem; color:var(--text-dim); line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  html.phoneL.phoneXL .sidebar{ bottom:calc(var(--phBot) + var(--phDock)); }
+  html.phoneL.phoneXL .party > .unitframe{ flex:1 1 auto; max-height:120px; }
+  html.phoneL.phoneXL .unitframe{ min-height:50px; padding:5px 8px; }
+  html.phoneL.phoneXL .unitframe .name{ font-size:.72rem; }
+  html.phoneL.phoneXL .unitframe .bar{ height:16px; } html.phoneL.phoneXL .unitframe .bar .num{ font-size:.6rem; }
+  html.phoneL.phoneXL .unitframe .ccdrow{ display:flex; gap:3px; }
+  html.phoneL.phoneXL .unitframe .ccdrow > *{ transform:scale(.85); transform-origin:left center; margin-right:-3px; }
+  html.phoneL.phoneXL .ability{ height:66px; font-size:1.55rem; border-radius:10px; }
+  html.phoneL.phoneXL .ability .cdnum{ font-size:1.1rem; }
+  html.phoneL.phoneXL .abilities{ gap:6px; }
+  html.phoneL.phoneXL .managauge .bar.mana{ height:15px; } html.phoneL.phoneXL .managauge .lbl #manaNum{ font-size:.62rem; }
+  html.phoneL.phoneXL #joyBase{ width:128px; height:128px; } html.phoneL.phoneXL #joyKnob{ width:58px; height:58px; left:57px; bottom:57px; }
+  /* boss banner: off the map, into the top of the side column */
+  html.phoneL.phoneXL .bossBanner{ position:fixed; z-index:3; left:auto; transform:none; right:calc(env(safe-area-inset-right,0px) + 4px); top:4px; width:var(--phCol);
+    display:block; padding:5px 8px 6px; background:var(--bg-panel); border:1px solid var(--border); backdrop-filter:none; }
+  html.phoneL.phoneXL .bossBanner .bbName{ max-width:none; font-size:.7rem; text-align:left; }
+  html.phoneL.phoneXL .bossBanner .bbBar{ height:9px; margin:4px 0 5px; min-width:0; }
+  html.phoneL.phoneXL .bossBanner.hasPips .bbBar{ margin-bottom:12px; }
+  html.phoneL.phoneXL .bossBanner .bbNext{ justify-content:flex-start; flex-wrap:wrap; gap:4px; }
+  html.phoneL.phoneXL .bossBanner .bbChip{ font-size:.6rem; }
+  html.phoneL.phoneXL:has(#bossBanner.show) .sidebar{ top:calc(4px + var(--phBoss, 74px)); }
+  /* menus on the roomy layout: every button at least 34 px tall, square pickers 36 px (Daniel: ease of clicking first) */
+  html.phoneL.phoneXL :is(.overlay, [id$="Overlay"]) button{ min-height:34px; }
+  html.phoneL.phoneXL .rankPip{ min-width:38px; min-height:36px; }
+  html.phoneL.phoneXL .hgDots{ gap:8px; } html.phoneL.phoneXL .hgDots button{ width:34px; height:34px; font-size:.8rem; }
+  html.phoneL.phoneXL :is(.startMechBtn, .raidTab, .raidTier, .rgPick, .specBtn, .trkTab){ font-size:.72rem; padding-left:12px; padding-right:12px; }
   html.phoneL .managauge .bar.mana{ height:13px; }
   html.phoneL .managauge .lbl{ position:absolute; inset:0; z-index:1; display:flex; align-items:center; justify-content:flex-end; padding:0 6px; pointer-events:none; }
   html.phoneL .managauge .lbl span:first-child{ display:none; }
@@ -2074,6 +2107,7 @@ canvas{ width:100%; height:100%; display:block; touch-action: none; }
     </div>
 
     <div class="sidebar">
+      <div class="frame" id="phStrip"><div class="psTop"><span id="psTimer"></span><span id="psForces"></span></div><div class="psMods" id="psMods"></div></div>
       <div class="party frame" id="partyFrames"></div>
       <div class="logpanel frame" id="logPanel">
         <div class="logtabs">
@@ -2130,7 +2164,7 @@ canvas{ width:100%; height:100%; display:block; touch-action: none; }
   <div id="hwBar"><span><b>Editing layout</b> — drag a widget to move it, drag its corner to resize.</span><button type="button" id="hwReset">Reset</button><button type="button" id="hwCancel">Cancel</button><button type="button" id="hwDone" class="primary">Done</button></div>
   <div id="dispPanel" class="frame">
     <h3>Display</h3>
-    <span class="dNote" id="dBuild">Build 2026-12-30 · e54ed03</span>
+    <span class="dNote" id="dBuild">Build 2026-12-31 · 72ecb61</span>
     <div class="dRow"><span>Render quality</span>
       <div class="dSeg" id="dRQ"><button type="button" data-v="sharp">Sharp</button><button type="button" data-v="auto">Auto</button><button type="button" data-v="std">Standard</button><button type="button" data-v="perf">Performance</button></div>
       <span class="dNote" id="dRQnote"></span></div>
@@ -33578,6 +33612,22 @@ thrall(){return gs(14)+
     if(els.debuffName){ els.debuffName.classList.toggle("tUrgent", !!urgent); els.debuffName.classList.toggle("tLock", !urgent && !minor && (locked||ward)); }
     if(els.debuffRow){ els.debuffRow.classList.toggle("tUrgent", !!urgent); els.debuffRow.classList.toggle("tMinor", !urgent && minor); els.debuffRow.classList.toggle("tLock", !urgent && !minor && (locked||ward)); }
   }
+  let _psLast = ""; /* duoRoomyV1 */
+  function phStripSync(){ if(!document.documentElement.classList.contains("phoneXL")) return;
+    const tx = id=>{ const e = document.getElementById(id); return e ? e.textContent.trim() : ""; };
+    const mods = [...document.querySelectorAll("#activeMods > *")].map(e=>e.textContent.trim()).filter(Boolean);
+    const key = tx("timerLabel") + "|" + tx("completionLabel") + "|" + mods.join("|"); if(key === _psLast) return; _psLast = key;
+    const t = document.getElementById("timerLabel"), c = document.getElementById("completionLabel");
+    const pt = document.getElementById("psTimer"), pf = document.getElementById("psForces"), pm = document.getElementById("psMods");
+    if(pt){ pt.textContent = tx("timerLabel"); pt.className = t ? t.className.replace(/\bmchip\b/,"").trim() : ""; }
+    if(pf){ pf.textContent = tx("completionLabel"); pf.className = c ? c.className.replace(/\bmchip\b/,"").trim() : ""; }
+    if(pm) pm.textContent = mods.join(" · "); }
+  function phXLFit(){ /* duoRoomyV1: the side column measures the button block and the boss banner */
+    const root = document.documentElement; if(!root.classList.contains("phoneXL")) return;
+    const d = document.querySelector(".hud-dock"), bb = document.getElementById("bossBanner");
+    const dh = d ? d.offsetHeight + 6 : 204, bh = bb && bb.classList.contains("show") ? bb.offsetHeight + 4 : 0;
+    if(root._phDock !== dh){ root._phDock = dh; root.style.setProperty("--phDock", dh + "px"); }
+    if(root._phBoss !== bh){ root._phBoss = bh; root.style.setProperty("--phBoss", bh + "px"); } }
   function updatePartyFrames(){
     const aggroHolders = aggroHoldersNow();
     ["self","tank","dps","dpsCaster"].forEach(key=>{
@@ -33605,7 +33655,7 @@ thrall(){return gs(14)+
       els.root.classList.toggle("aggroWarn", hasAggroWarn);
       if(els.aggroIcon) els.aggroIcon.hidden = !hasAggroWarn;
       if(els.bwIcon) els.bwIcon.hidden = !(key==="tank" && m.alive && (m.ccds.bulwark||0)<=0 && !((m.mitigateT||0)>0));
-      const _ph = document.documentElement.classList.contains("phoneL"); // phoneLayoutV2
+      const _ph = document.documentElement.classList.contains("phoneL") && !document.documentElement.classList.contains("phoneXL"); // phoneLayoutV2; duoRoomyV1: numbers on the roomy layout
       els.nameB.textContent = m.label==="you" ? "You" : String(m.label||"").split(" ")[0]; // frameStatesV1: first names everywhere
       els.hpBar.classList.toggle("low", hpPct<.4);
       els.hpFill.style.transform = `scaleX(${hpPct})`;
@@ -39173,6 +39223,7 @@ thrall(){return gs(14)+
   function phTouchScreen(){ try{ const mm = q=>!!(window.matchMedia && window.matchMedia(q).matches); return mm("(pointer: coarse)") || mm("(any-pointer: coarse)") || (navigator.maxTouchPoints|0) > 0; }catch(_){ return false; } } /* foldableV1 (v2 Dec 30: any touch report counts) */
   function phoneLayoutSync(){
     const w = window.innerWidth, h = window.innerHeight, tch = phTouchScreen(), on = w > h && w <= (tch ? 1200 : 1100) && (h <= 500 || (tch && h <= 800)); /* foldableV1: up to 800 px tall on touch screens (iPhone Duo inner screen; iPad mini 744) */
+    document.documentElement.classList.toggle("phoneXL", on && h >= 540); /* duoRoomyV1 */
     const root = document.documentElement; if(root.classList.contains("phoneL") !== on){ root.classList.toggle("phoneL", on); if(!on){ root.classList.remove("phoneMenu"); if(window.__phMenu) window.__phMenu.set(false); } }
     root.classList.toggle("phonePortrait", h > w && (w <= 500 || (tch && w <= 700))); // phoneLayoutV2: offer the turn-sideways screen; foldableV1: up to 700 px wide on touch screens
     { const rb = document.getElementById("resetSaveBtn"), rc = document.getElementById("resetConfirmRow"), col = document.querySelector("#startOverlay .startParty"), grid = document.querySelector("#startOverlay .startGrid"); // phoneMenusV1
@@ -40194,7 +40245,7 @@ thrall(){return gs(14)+
     drawScene();
     if(S.arena && S.arena.tut) tutLayoutUI(); // tutorialV1
     if(S.started){
-      if(!(t - (S._pfAt||-1e9) < 62)){ S._pfAt = t; updatePartyFrames(); } /* perfV2: party frames at ~15 Hz */
+      if(!(t - (S._pfAt||-1e9) < 62)){ S._pfAt = t; updatePartyFrames(); phStripSync(); phXLFit(); } /* perfV2: party frames at ~15 Hz; duoRoomyV1: status strip + column fit */
       updateAbilitiesHUD();
       updateCastBar();
     }
@@ -40220,7 +40271,7 @@ thrall(){return gs(14)+
 </script>
 
 
-<script>/* phone app: offline cache (build d0f7da6197) */
+<script>/* phone app: offline cache (build b2d067a5fe) */
 if("serviceWorker" in navigator) window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
 </script>
 </body>
