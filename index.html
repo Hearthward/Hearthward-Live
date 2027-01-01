@@ -1821,15 +1821,14 @@ canvas{ width:100%; height:100%; display:block; touch-action: none; }
   html.phoneL.phoneXL .abilities{ gap:6px; }
   html.phoneL.phoneXL .managauge .bar.mana{ height:15px; } html.phoneL.phoneXL .managauge .lbl #manaNum{ font-size:.62rem; }
   html.phoneL.phoneXL #joyBase{ width:128px; height:128px; } html.phoneL.phoneXL #joyKnob{ width:58px; height:58px; left:57px; bottom:57px; }
-  /* boss banner: off the map, into the top of the side column */
-  html.phoneL.phoneXL .bossBanner{ position:fixed; z-index:3; left:auto; transform:none; right:calc(env(safe-area-inset-right,0px) + 4px); top:4px; width:var(--phCol);
-    display:block; padding:5px 8px 6px; background:var(--bg-panel); border:1px solid var(--border); backdrop-filter:none; }
-  html.phoneL.phoneXL .bossBanner .bbName{ max-width:none; font-size:.7rem; text-align:left; }
-  html.phoneL.phoneXL .bossBanner .bbBar{ height:9px; margin:4px 0 5px; min-width:0; }
-  html.phoneL.phoneXL .bossBanner.hasPips .bbBar{ margin-bottom:12px; }
-  html.phoneL.phoneXL .bossBanner .bbNext{ justify-content:flex-start; flex-wrap:wrap; gap:4px; }
-  html.phoneL.phoneXL .bossBanner .bbChip{ font-size:.6rem; }
-  html.phoneL.phoneXL:has(#bossBanner.show) .sidebar{ top:calc(4px + var(--phBoss, 74px)); }
+  /* boss banner: on top of the map, bigger than on regular phones (v2, Jan 1: Daniel found the side-column version too small, and it
+     shifted the whole column when it appeared and vanished) */
+  html.phoneL.phoneXL .bossBanner{ display:block; top:8px; width:min(540px, calc(100% - 124px)); padding:6px 12px 7px; }
+  html.phoneL.phoneXL .bossBanner .bbName{ max-width:none; font-size:.82rem; text-align:center; }
+  html.phoneL.phoneXL .bossBanner .bbBar{ height:11px; margin:5px 0 6px; min-width:0; }
+  html.phoneL.phoneXL .bossBanner.hasPips .bbBar{ margin-bottom:14px; }
+  html.phoneL.phoneXL .bossBanner .bbNext{ justify-content:center; flex-wrap:wrap; gap:6px; }
+  html.phoneL.phoneXL .bossBanner .bbChip{ font-size:.74rem; padding:2px 9px; }
   /* menus on the roomy layout: every button at least 34 px tall, square pickers 36 px (Daniel: ease of clicking first) */
   html.phoneL.phoneXL :is(.overlay, [id$="Overlay"]) button{ min-height:34px; }
   html.phoneL.phoneXL .rankPip{ min-width:38px; min-height:36px; }
@@ -2164,7 +2163,7 @@ canvas{ width:100%; height:100%; display:block; touch-action: none; }
   <div id="hwBar"><span><b>Editing layout</b> — drag a widget to move it, drag its corner to resize.</span><button type="button" id="hwReset">Reset</button><button type="button" id="hwCancel">Cancel</button><button type="button" id="hwDone" class="primary">Done</button></div>
   <div id="dispPanel" class="frame">
     <h3>Display</h3>
-    <span class="dNote" id="dBuild">Build 2026-12-31 · 72ecb61</span>
+    <span class="dNote" id="dBuild">Build 2026-12-31 · 08453c6</span>
     <div class="dRow"><span>Render quality</span>
       <div class="dSeg" id="dRQ"><button type="button" data-v="sharp">Sharp</button><button type="button" data-v="auto">Auto</button><button type="button" data-v="std">Standard</button><button type="button" data-v="perf">Performance</button></div>
       <span class="dNote" id="dRQnote"></span></div>
@@ -33625,7 +33624,7 @@ thrall(){return gs(14)+
   function phXLFit(){ /* duoRoomyV1: the side column measures the button block and the boss banner */
     const root = document.documentElement; if(!root.classList.contains("phoneXL")) return;
     const d = document.querySelector(".hud-dock"), bb = document.getElementById("bossBanner");
-    const dh = d ? d.offsetHeight + 6 : 204, bh = bb && bb.classList.contains("show") ? bb.offsetHeight + 4 : 0;
+    const dh = d ? d.offsetHeight + 6 : 204, bh = 0; /* v2: banner is on the map again */
     if(root._phDock !== dh){ root._phDock = dh; root.style.setProperty("--phDock", dh + "px"); }
     if(root._phBoss !== bh){ root._phBoss = bh; root.style.setProperty("--phBoss", bh + "px"); } }
   function updatePartyFrames(){
@@ -40271,7 +40270,7 @@ thrall(){return gs(14)+
 </script>
 
 
-<script>/* phone app: offline cache (build b2d067a5fe) */
+<script>/* phone app: offline cache (build 8657774d41) */
 if("serviceWorker" in navigator) window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
 </script>
 </body>
